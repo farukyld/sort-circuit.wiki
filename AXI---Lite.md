@@ -33,5 +33,11 @@ Okay, releasing charge from the destination end makes sense, but what about remo
 
 source has the information to send. It has something to do. Therefore it makes sense for the source to have to take action in order to realize a transfer.
 
+# Why I Choosed AXI
+* I liked its generalized ideas like channel, transfer, handshake.
+* It supports read and write at the same time.
+* It is a modern, widely used, and well documented.
+* [Tile Link](https://static.dev.sifive.com/docs/tilelink/tilelink-spec-1.7-draft.pdf) is also a well defined and modern one but AXI has a simplified version called AXI-lite.
+
 # AXI Lite
 AXI lite is a simplified version of axi. The difference is that axi lite doesn't supports burst data transfer. And there is no out of order transaction completion. 
