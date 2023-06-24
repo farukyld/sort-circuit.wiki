@@ -18,6 +18,15 @@ from destination to source. signals that the destination is available to receive
 ## handshake
 on a channel, when both source and destination agrees on transfering some information, handshaking occurs. handshaking is the time that when both **valid** and **ready** signals (which are being watched by manager and subordinate to take neccessary action) are high. handshaking occurs, source knows that information is received for the destination, and destination knows that from know on, it is responsible to take the neccessary actions. (later, destination informs the source that it completed the neccessary actions and the result of the actions via another channel)
 
-because of the requirements of the protocol, in a transfer, source is more restricted than destination, it must keep the **valid** high until the transfer completes. it cannot wait for the **ready** signal to be asserted (raised) to raise the **valid** signal (i.e. it should raise valid as soon as possible). destination has more freedom, it can wait to assert (raise) the **ready** signal until it sees the **valid** from source. and it doesn't have to keep the **ready** signal high until it sees a **valid** asserted.
+AXI protocol says that **source** must keep the **valid** high until the handshake once it raises the signal. it cannot wait for the **ready** signal to be asserted (raised) to raise the **valid** signal (i.e. it should raise valid as soon as possible). destination, on the other hand, can wait to assert (raise) the **ready** signal until it sees the **valid** from source. and it can drop the **ready** signal before it sees a **valid** asserted. (i.e., can switch to communitace to another **source** if the current one is not transfering anything for that moment)
 ### my comment on the restriction on the source
-I understand the purpose to load the restriction to the source is to 
+In AXI, the **source** (transferer) is held in charge for keeping its eye on **destination**'s (transfered) avalability. and the **destination** has the freedom to communicate whichever source it wants, whenever it wants. This improves the troughput of the communication. 
+
+We can understand it better by thinking of the case if we applied the opposite of the method proposed in the protocol. For example, let's say there are two printers, five computers. computers write some files on printers' memory to be printed.
+
+If printer_n was like "okay computer_m, I am waiting for you if you wish to print some file. I have to stay there until you let me go once I raised **ready** for you, because of the protocol we used instead of AXI. ", the other computers would be like "hey then, what about me, I am waiting for hours for you to take care of me!?". The other computers actually wouldn't be waiting for the availability of the printer_n, rather they waiting for the computer_m to let it go. 
+
+For this example, opposers may say that the AXI approach can cause the computers to wait for long queues. This is partially true, but this problem can be handled by a scheduling mechanism. Computers can be scheduled to printers when print requests exist. This can't be done without knowing a computer wants to print something or not.
+
+
+Okay, releasing charge from the destination end makes sense, but what about removing from the both end? Charging neither source nor destination to stay at the communication channel also doesn't make sense because this would decrease the troughput because they would just be skipping their common available cycles for no reason. 
