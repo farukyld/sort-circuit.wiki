@@ -30,3 +30,5 @@ For this example, opposers may say that the AXI approach can cause the computers
 
 
 Okay, releasing charge from the destination end makes sense, but what about removing from the both end? Charging neither source nor destination to stay at the communication channel also doesn't make sense because this would decrease the troughput because they would just be skipping their common available cycles for no reason. 
+
+source has the information to send. It has something to do. Therefore it makes sense for the source to have to take action in order to realize a transfer.
